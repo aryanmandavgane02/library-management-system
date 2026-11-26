@@ -1,35 +1,71 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.List;
+
 /**
- * Entry point for the Library Management System.
- * Step 7: Hand-test item and member hierarchies directly from main.
+ * Entry point and command loop for the Library Management System.
  */
 public class Main {
-    public static void main(String[] args) {
-        LibraryItem[] items = {
-            new Book("B1", "Introduction to Algorithms", "Cormen"),
-            new Magazine("M1", "Resonance", "Oct 2026"),
-            new ReferenceBook("R1", "Mahabharata", "Vyasa")
-        };
+    public static void main(String[] args) throws IOException {
+        Library library = new Library();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        String line;
 
-        for (LibraryItem item : items) {
-            if (item instanceof Borrowable borrowable) {
-                System.out.println(item.getId() + " (" + item.getType() + ") - "
-                        + item.getTitle() + " | finePerDay=" + borrowable.getFinePerDay());
-            } else {
-                System.out.println(item.getId() + " (" + item.getType() + ") - "
-                        + item.getTitle() + " | not borrowable");
+        while ((line = reader.readLine()) != null) {
+            if (line.trim().isEmpty()) {
+                continue;
             }
+            handleCommand(library, line);
         }
+    }
 
-        Member[] members = {
-            new Student("S1", "Ananya Rao"),
-            new Staff("T1", "Ravi Kumar"),
-            new Faculty("F1", "Meera Iyer")
+    private static void handleCommand(Library library, String line) {
+        String[] parts = line.split("\\|", -1);
+        String cmd = parts[0];
+
+        switch (cmd) {
+            case "ADD_BOOK":
+                library.addItem(new Book(parts[1], parts[2], parts[3]));
+                System.out.println("OK");
+                break;
+            case "ADD_MAGAZINE":
+                library.addItem(new Magazine(parts[1], parts[2], parts[3]));
+                System.out.println("OK");
+                break;
+            case "ADD_REFERENCE":
+                library.addItem(new ReferenceBook(parts[1], parts[2], parts[3]));
+                System.out.println("OK");
+                break;
+            case "ADD_MEMBER":
+                library.addMember(createMember(parts[1], parts[2], parts[3]));
+                System.out.println("OK");
+                break;
+            case "INVENTORY":
+                printInventory(library);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private static Member createMember(String id, String name, String type) {
+        return switch (type) {
+            case "STUDENT" -> new Student(id, name);
+            case "STAFF" -> new Staff(id, name);
+            case "FACULTY" -> new Faculty(id, name);
+            default -> throw new IllegalArgumentException("Unknown member type: " + type);
         };
+    }
 
-        for (Member member : members) {
-            System.out.println(member.getId() + " (" + member.getClass().getSimpleName() + ") - "
-                    + member.getName() + " | maxItems=" + member.getMaxItems()
-                    + ", loanPeriod=" + member.getLoanPeriod());
+    private static void printInventory(Library library) {
+        List<LibraryItem> inventory = library.getInventory();
+        if (inventory.isEmpty()) {
+            System.out.println("NONE");
+            return;
+        }
+        for (LibraryItem item : inventory) {
+            System.out.println(item.getId() + "|" + item.getType() + "|" + library.getStatus(item));
         }
     }
 }
