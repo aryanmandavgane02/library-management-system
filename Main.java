@@ -16,11 +16,15 @@ public class Main {
             if (line.trim().isEmpty()) {
                 continue;
             }
-            handleCommand(library, line);
+            try {
+                handleCommand(library, line);
+            } catch (LibraryException e) {
+                System.out.println("ERROR " + e.getMessage());
+            }
         }
     }
 
-    private static void handleCommand(Library library, String line) {
+    private static void handleCommand(Library library, String line) throws LibraryException {
         String[] parts = line.split("\\|", -1);
         String cmd = parts[0];
 
@@ -43,15 +47,11 @@ public class Main {
                 break;
             case "BORROW":
                 Loan loan = library.borrow(parts[1], parts[2]);
-                if (loan != null) {
-                    System.out.println("OK due on day " + loan.getDueDay());
-                }
+                System.out.println("OK due on day " + loan.getDueDay());
                 break;
             case "RETURN":
                 int fine = library.returnItem(parts[1]);
-                if (fine >= 0) {
-                    System.out.println("OK fine " + fine);
-                }
+                System.out.println("OK fine " + fine);
                 break;
             case "ADVANCE":
                 int newDay = library.advance(Integer.parseInt(parts[1]));

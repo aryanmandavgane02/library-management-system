@@ -32,28 +32,18 @@ public class Library {
         members.put(member.getId(), member);
     }
 
-    public Loan borrow(String memberId, String itemId) {
-        LibraryItem item = items.get(itemId);
-        if (item == null) {
-            System.out.println("ERROR item " + itemId + " not found");
-            return null;
-        }
-        Member member = members.get(memberId);
-        if (member == null) {
-            System.out.println("ERROR member " + memberId + " not found");
-            return null;
-        }
+    public Loan borrow(String memberId, String itemId) throws LibraryException {
+        LibraryItem item = findItem(itemId);
+        Member member = findMember(memberId);
+
         if (!(item instanceof Borrowable borrowable)) {
-            System.out.println("ERROR " + itemId + " cannot be borrowed");
-            return null;
+            throw new ItemNotAvailableException(itemId + " cannot be borrowed");
         }
         if (activeLoans.containsKey(itemId)) {
-            System.out.println("ERROR " + itemId + " is on loan");
-            return null;
+            throw new ItemNotAvailableException(itemId + " is on loan");
         }
         if (member.hasReachedLimit()) {
-            System.out.println("ERROR " + memberId + " has reached the limit of " + member.getMaxItems());
-            return null;
+            throw new BorrowLimitExceededException(memberId, member.getMaxItems());
         }
 
         Loan loan = new Loan(item, member, today, borrowable.getFinePerDay());
@@ -67,16 +57,11 @@ public class Library {
         return today;
     }
 
-    public int returnItem(String itemId) {
-        LibraryItem item = items.get(itemId);
-        if (item == null) {
-            System.out.println("ERROR item " + itemId + " not found");
-            return -1;
-        }
+    public int returnItem(String itemId) throws LibraryException {
+        findItem(itemId);
         Loan loan = activeLoans.remove(itemId);
         if (loan == null) {
-            System.out.println("ERROR " + itemId + " is not on loan");
-            return -1;
+            throw new ItemNotOnLoanException(itemId);
         }
         loan.getMember().removeLoan(loan);
         return loan.calculateFine(today);
@@ -95,5 +80,21 @@ public class Library {
             return "ON_LOAN|" + loan.getMember().getId();
         }
         return "AVAILABLE";
+    }
+
+    private LibraryItem findItem(String id) throws ItemNotFoundException {
+        LibraryItem item = items.get(id);
+        if (item == null) {
+            throw new ItemNotFoundException(id);
+        }
+        return item;
+    }
+
+    private Member findMember(String id) throws MemberNotFoundException {
+        Member member = members.get(id);
+        if (member == null) {
+            throw new MemberNotFoundException(id);
+        }
+        return member;
     }
 }
