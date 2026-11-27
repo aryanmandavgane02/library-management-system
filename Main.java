@@ -41,6 +41,18 @@ public class Main {
                 library.addMember(createMember(parts[1], parts[2], parts[3]));
                 System.out.println("OK");
                 break;
+            case "BORROW":
+                Loan loan = library.borrow(parts[1], parts[2]);
+                if (loan != null) {
+                    System.out.println("OK due on day " + loan.getDueDay());
+                }
+                break;
+            case "RETURN":
+                int fine = library.returnItem(parts[1]);
+                if (fine >= 0) {
+                    System.out.println("OK fine " + fine);
+                }
+                break;
             case "INVENTORY":
                 printInventory(library);
                 break;

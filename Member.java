@@ -28,11 +28,28 @@ public abstract class Member {
 
     public abstract int getLoanPeriod();
 
+    public boolean hasReachedLimit() {
+        return currentLoans.size() >= getMaxItems();
+    }
+
     public List<Loan> getCurrentLoans() {
         return Collections.unmodifiableList(currentLoans);
     }
 
-    protected List<Loan> getMutableLoans() {
-        return currentLoans;
+    public void addLoan(Loan loan) {
+        currentLoans.add(loan);
+    }
+
+    public void removeLoan(Loan loan) {
+        currentLoans.remove(loan);
+    }
+
+    public boolean holds(LibraryItem item) {
+        for (Loan loan : currentLoans) {
+            if (loan.getItem().getId().equals(item.getId())) {
+                return true;
+            }
+        }
+        return false;
     }
 }

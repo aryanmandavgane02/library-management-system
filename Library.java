@@ -32,6 +32,51 @@ public class Library {
         members.put(member.getId(), member);
     }
 
+    public Loan borrow(String memberId, String itemId) {
+        LibraryItem item = items.get(itemId);
+        if (item == null) {
+            System.out.println("ERROR item " + itemId + " not found");
+            return null;
+        }
+        Member member = members.get(memberId);
+        if (member == null) {
+            System.out.println("ERROR member " + memberId + " not found");
+            return null;
+        }
+        if (!(item instanceof Borrowable borrowable)) {
+            System.out.println("ERROR " + itemId + " cannot be borrowed");
+            return null;
+        }
+        if (activeLoans.containsKey(itemId)) {
+            System.out.println("ERROR " + itemId + " is on loan");
+            return null;
+        }
+        if (member.hasReachedLimit()) {
+            System.out.println("ERROR " + memberId + " has reached the limit of " + member.getMaxItems());
+            return null;
+        }
+
+        Loan loan = new Loan(item, member, today, borrowable.getFinePerDay());
+        activeLoans.put(itemId, loan);
+        member.addLoan(loan);
+        return loan;
+    }
+
+    public int returnItem(String itemId) {
+        LibraryItem item = items.get(itemId);
+        if (item == null) {
+            System.out.println("ERROR item " + itemId + " not found");
+            return -1;
+        }
+        Loan loan = activeLoans.remove(itemId);
+        if (loan == null) {
+            System.out.println("ERROR " + itemId + " is not on loan");
+            return -1;
+        }
+        loan.getMember().removeLoan(loan);
+        return 0;
+    }
+
     public List<LibraryItem> getInventory() {
         return new ArrayList<>(items.values());
     }
