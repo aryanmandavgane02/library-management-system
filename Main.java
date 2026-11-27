@@ -53,6 +53,10 @@ public class Main {
                     System.out.println("OK fine " + fine);
                 }
                 break;
+            case "ADVANCE":
+                int newDay = library.advance(Integer.parseInt(parts[1]));
+                System.out.println("OK today is day " + newDay);
+                break;
             case "INVENTORY":
                 printInventory(library);
                 break;

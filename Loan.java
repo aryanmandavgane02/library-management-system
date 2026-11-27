@@ -35,4 +35,16 @@ public class Loan {
     public int getFinePerDay() {
         return finePerDay;
     }
+
+    public int getDaysLate(int today) {
+        return Math.max(0, today - dueDay);
+    }
+
+    public boolean isOverdue(int today) {
+        return today > dueDay;
+    }
+
+    public int calculateFine(int today) {
+        return getDaysLate(today) * finePerDay;
+    }
 }

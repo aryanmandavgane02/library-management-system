@@ -62,6 +62,11 @@ public class Library {
         return loan;
     }
 
+    public int advance(int days) {
+        today += days;
+        return today;
+    }
+
     public int returnItem(String itemId) {
         LibraryItem item = items.get(itemId);
         if (item == null) {
@@ -74,7 +79,7 @@ public class Library {
             return -1;
         }
         loan.getMember().removeLoan(loan);
-        return 0;
+        return loan.calculateFine(today);
     }
 
     public List<LibraryItem> getInventory() {
