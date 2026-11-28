@@ -1,6 +1,7 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -57,6 +58,15 @@ public class Main {
                 int newDay = library.advance(Integer.parseInt(parts[1]));
                 System.out.println("OK today is day " + newDay);
                 break;
+            case "SEARCH":
+                printSearch(library, parts[1]);
+                break;
+            case "LOANS":
+                printLoans(library, parts[1]);
+                break;
+            case "OVERDUE":
+                printOverdue(library);
+                break;
             case "INVENTORY":
                 printInventory(library);
                 break;
@@ -74,14 +84,49 @@ public class Main {
         };
     }
 
+    private static void printSearch(Library library, String text) {
+        List<String> rows = new ArrayList<>();
+        for (LibraryItem item : library.search(text)) {
+            rows.add(item.getId() + "|" + item.getType() + "|" + item.getTitle());
+        }
+        printReport(rows);
+    }
+
+    private static void printLoans(Library library, String memberId) throws LibraryException {
+        List<String> rows = new ArrayList<>();
+        for (Loan loan : library.getLoansOf(memberId)) {
+            rows.add(loan.getItem().getId() + "|" + loan.getItem().getTitle() + "|" + loan.getDueDay());
+        }
+        printReport(rows);
+    }
+
+    private static void printOverdue(Library library) {
+        int today = library.getToday();
+        List<String> rows = new ArrayList<>();
+        for (Loan loan : library.getOverdueLoans()) {
+            rows.add(loan.getItem().getId()
+                    + "|" + loan.getMember().getId()
+                    + "|" + loan.getDaysLate(today)
+                    + "|" + loan.calculateFine(today));
+        }
+        printReport(rows);
+    }
+
     private static void printInventory(Library library) {
-        List<LibraryItem> inventory = library.getInventory();
-        if (inventory.isEmpty()) {
+        List<String> rows = new ArrayList<>();
+        for (LibraryItem item : library.getInventory()) {
+            rows.add(item.getId() + "|" + item.getType() + "|" + library.getStatus(item));
+        }
+        printReport(rows);
+    }
+
+    private static void printReport(List<String> rows) {
+        if (rows.isEmpty()) {
             System.out.println("NONE");
             return;
         }
-        for (LibraryItem item : inventory) {
-            System.out.println(item.getId() + "|" + item.getType() + "|" + library.getStatus(item));
+        for (String row : rows) {
+            System.out.println(row);
         }
     }
 }

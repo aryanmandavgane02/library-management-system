@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-import java.util.TreeMap;
 
 /**
  * Coordinates the library catalogue, members, active loans, and simulated day.
@@ -14,7 +15,7 @@ public class Library {
     private int today;
 
     public Library() {
-        this.items = new TreeMap<>();
+        this.items = new HashMap<>();
         this.members = new HashMap<>();
         this.activeLoans = new HashMap<>();
         this.today = 0;
@@ -67,8 +68,44 @@ public class Library {
         return loan.calculateFine(today);
     }
 
+    public List<LibraryItem> search(String text) {
+        String query = text.toLowerCase(Locale.ROOT);
+        List<LibraryItem> matches = new ArrayList<>();
+        for (LibraryItem item : items.values()) {
+            if (item.getTitle().toLowerCase(Locale.ROOT).contains(query)) {
+                matches.add(item);
+            }
+        }
+        matches.sort(Comparator.comparing(LibraryItem::getTitle)
+                .thenComparing(LibraryItem::getId));
+        return matches;
+    }
+
+    public List<Loan> getLoansOf(String memberId) throws LibraryException {
+        Member member = findMember(memberId);
+        List<Loan> result = new ArrayList<>(member.getCurrentLoans());
+        result.sort(Comparator.comparingInt(Loan::getDueDay)
+                .thenComparing(loan -> loan.getItem().getId()));
+        return result;
+    }
+
+    public List<Loan> getOverdueLoans() {
+        List<Loan> overdue = new ArrayList<>();
+        for (Loan loan : activeLoans.values()) {
+            if (loan.isOverdue(today)) {
+                overdue.add(loan);
+            }
+        }
+        overdue.sort(Comparator.comparingInt((Loan loan) -> loan.getDaysLate(today))
+                .reversed()
+                .thenComparing(loan -> loan.getItem().getId()));
+        return overdue;
+    }
+
     public List<LibraryItem> getInventory() {
-        return new ArrayList<>(items.values());
+        List<LibraryItem> inventory = new ArrayList<>(items.values());
+        inventory.sort(Comparator.comparing(LibraryItem::getId));
+        return inventory;
     }
 
     public String getStatus(LibraryItem item) {
