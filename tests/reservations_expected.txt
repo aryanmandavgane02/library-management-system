@@ -1,0 +1,33 @@
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+ERROR item B99 not found
+ERROR member M99 not found
+ERROR R1 cannot be borrowed
+ERROR B1 is available
+OK due on day 30
+ERROR F1 already has B1
+OK due on day 14
+OK due on day 14
+OK due on day 14
+OK reserved
+ERROR S1 already reserved B1
+OK reserved
+OK today is day 35
+OK fine 10, issued to T1 due on day 56
+ERROR S1 already reserved B1
+OK fine 42
+OK fine 0, issued to S1 due on day 49
+B1|BOOK|ON_LOAN|S1
+B2|BOOK|ON_LOAN|S1
+B3|BOOK|ON_LOAN|S1
+B4|BOOK|AVAILABLE
+R1|REFERENCE|NOT_BORROWABLE
+B2|Effective Java|14
+B3|Design Patterns|14
+B1|Clean Code|49
