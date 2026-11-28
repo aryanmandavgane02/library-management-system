@@ -1,0 +1,62 @@
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK
+OK due on day 14
+OK due on day 14
+OK due on day 14
+ERROR S1 has reached the limit of 3
+OK due on day 21
+OK due on day 21
+OK due on day 21
+OK due on day 21
+ERROR T1 has reached the limit of 4
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK due on day 30
+OK due on day 30
+OK due on day 30
+OK due on day 30
+OK due on day 30
+ERROR F1 has reached the limit of 5
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK fine 0
+OK due on day 14
+OK due on day 14
+OK today is day 14
+NONE
+OK fine 0
+OK today is day 16
+B2|S1|2|4
+B2|Java Concurrency|14
+OK fine 4
+OK due on day 30
+OK due on day 30
+OK today is day 36
+B10|S1|6|12
+M2|S1|6|6
+B10|BOOK|ON_LOAN|S1
+B2|BOOK|AVAILABLE
+B3|BOOK|AVAILABLE
+B4|BOOK|AVAILABLE
+B5|BOOK|AVAILABLE
+B6|BOOK|AVAILABLE
+M1|MAGAZINE|AVAILABLE
+M2|MAGAZINE|ON_LOAN|S1
+B10|BOOK|Java Concurrency
+B2|BOOK|Java Concurrency
